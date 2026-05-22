@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Arjo – Donation & Sponsorship Process</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --navy: #0d2240;
+  --teal: #007B8A;
+  --teal-light: #e0f4f6;
+  --gold: #c9a84c;
+  --cream: #f7f5ef;
+  --white: #ffffff;
+  --green: #2e7d32;
+  --green-light: #e8f5e9;
+  --red: #b71c1c;
+  --red-light: #ffebee;
+  --orange: #c75000;
+  --orange-light: #fff0e6;
+  --grey: #f0eeea;
+  --text: #1a1a2e;
+  --shadow: 0 6px 28px rgba(13,34,64,0.11);
+  --shadow-lg: 0 16px 48px rgba(13,34,64,0.18);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--cream);
+  font-family: 'Source Serif 4', serif;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--navy);
+  padding: 30px 40px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+header::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.header-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  letter-spacing: 5px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.25;
+}
+header p {
+  color: rgba(255,255,255,0.55);
+  font-size: 12.5px;
+  margin-top: 7px;
+  font-style: italic;
+}
+
+/* ── LEGEND ── */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  justify-content: center;
+  padding: 16px 24px 10px;
+  background: var(--navy);
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.65);
+}
+.legend-dot {
+  width: 12px; height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+/* ── FLOW WRAPPER ── */
+.flow {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+/* ── STEP CARDS ── */
+.step {
+  width: 100%;
+  max-width: 580px;
+  animation: fadeUp 0.4s ease both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* START / END pill */
+.pill {
+  background: var(--navy);
+  border: 2px solid var(--gold);
+  color: #fff;
+  border-radius: 50px;
+  padding: 14px 40px;
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  letter-spacing: 1px;
+  box-shadow: var(--shadow);
+}
+.pill.end-green { background: var(--green); border-color: #1b5e20; }
+.pill.end-red   { background: var(--red);   border-color: #7f0000; }
+
+/* PROCESS card */
+.card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 20px 22px 18px;
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--teal);
+}
+.card.decision { border-left-color: var(--navy); border-style: dashed; border-width: 2px; border-left-width: 4px; }
+.card.warning  { border-left-color: var(--orange); background: var(--orange-light); }
+.card.restrict { border-left-color: var(--red); background: var(--red-light); }
+.card.eligible { border-left-color: var(--green); background: var(--green-light); }
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.card-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.3;
+  flex: 1;
+}
+.card-body {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #444;
+}
+.card-body ul {
+  margin: 6px 0 0 16px;
+}
+.card-body li {
+  margin-bottom: 3px;
+}
+
+/* GLOSSARY TAGS – clickable words */
+.gloss {
+  display: inline;
+  border-bottom: 1.5px dashed var(--teal);
+  color: var(--teal);
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.15s;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+.gloss:hover {
+  background: var(--teal-light);
+}
+
+/* YES/NO buttons */
+.btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+.btn {
+  flex: 1;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Source Serif 4', serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s;
+  letter-spacing: 0.3px;
+}
+.btn-yes { background: var(--green); color: #fff; }
+.btn-yes:hover { background: #1b5e20; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(46,125,50,0.28); }
+.btn-no  { background: var(--red);   color: #fff; }
+.btn-no:hover  { background: #7f0000; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(183,28,28,0.28); }
+
+/* CONNECTOR */
+.connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 44px;
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+}
+.conn-line {
+  width: 2px;
+  flex: 1;
+  background: linear-gradient(to bottom, var(--navy), rgba(13,34,64,0.2));
+}
+.conn-arrow {
+  width: 0; height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid rgba(13,34,64,0.25);
+}
+.conn-label {
+  position: absolute;
+  right: calc(50% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.conn-label.yes { background: var(--green-light); color: var(--green); }
+.conn-label.no  { background: var(--red-light); color: var(--red); }
+.conn-label.neutral { background: var(--grey); color: #555; }
+
+/* ── MODAL ── */
+.overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(13,34,64,0.55);
+  z-index: 999;
+  backdrop-filter: blur(4px);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.18s ease;
+}
+.overlay.active { display: flex; }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+.modal {
+  background: var(--white);
+  border-radius: 14px;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: popIn 0.22s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes popIn { from { transform: scale(0.88); opacity:0; } to { transform: scale(1); opacity:1; } }
+
+.modal-head {
+  background: var(--navy);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.modal-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  color: var(--gold);
+  font-weight: 700;
+}
+.modal-close {
+  background: none; border: none;
+  color: rgba(255,255,255,0.5);
+  font-size: 19px; cursor: pointer;
+  transition: color 0.15s;
+}
+.modal-close:hover { color: #fff; }
+.modal-body {
+  padding: 20px 20px 16px;
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: #333;
+}
+.modal-body p { margin-bottom: 10px; }
+.modal-body p:last-child { margin-bottom: 0; }
+.modal-body strong { color: var(--navy); }
+.modal-footer {
+  padding: 0 20px 18px;
+  font-size: 11px;
+  color: #aaa;
+  font-style: italic;
+}
+.tag {
+  display: inline-block;
+  background: var(--teal-light);
+  border: 1px solid var(--teal);
+  color: var(--teal);
+  font-size: 11px;
+  padding: 2px 9px;
+  border-radius: 20px;
+  margin: 2px 2px;
+  font-weight: 600;
+}
+
+footer {
+  text-align: center;
+  padding: 12px 24px 36px;
+  font-size: 11px;
+  color: #aaa;
+  font-style: italic;
+  max-width: 640px;
+  margin: 0 auto;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-logo">Arjo Canada Inc.</div>
+  <h1>Donation &amp; Sponsorship Process</h1>
+  <p>A concise visual guide to the approval process — hover underlined terms for definitions</p>
+</header>
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#007B8A"></div>Process step</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--navy);border:1.5px dashed #aaa"></div>Decision</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Eligible / Approved</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--orange)"></div>Caution required</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div>Restricted / Denied</div>
+  <div class="legend-item" style="color:var(--gold)">— Click <span style="border-bottom:1.5px dashed #c9a84c;padding:0 2px;color:#c9a84c;font-weight:600">underlined</span> terms for definitions</div>
+</div>
+
+<div class="flow" id="flow">
+
+  <!-- ① START -->
+  <div class="step" style="animation-delay:0s">
+    <div class="pill">📩 Request Received</div>
+  </div>
+  <div class="connector"><div class="conn-line"></div><div class="conn-arrow"></div></div>
+
+  <!-- ② ELIGIBILITY CHECK -->
+  <div class="step" style="animation-delay:0.05s">
+    <div class="card decision">
+      <div class="card-header">
+        <div class="card-icon">🔍</div>
+        <div class="card-title">Step 1 — Is the request eligible?</div>
+      </div>
+      <div class="card-body">
+        Does the request fall under an eligible category?
+        <ul>
+          <li>Educational conferences or clinical training</li>
+          <li><span class="gloss" onclick="openModal('charity')">Charitable / Non-Profit organizations</span> (CRA-registered)</li>
+          <li>Healthcare &amp; professional association events</li>
+          <li>Third-party congress / booth / exhibition space</li>
+          <li>Modest <span class="gloss" onclick="openModal('hospitality')">hospitality</span> linked to a legitimate event</li>
+        </ul>
+        <div class="btn-row">
+          <button class="btn btn-yes" onclick="showSection('eligible')">✓ Yes — Eligible</button>
+          <button class="btn btn-no"  onclick="showSection('restricted')">✗ No — Not Eligible</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ELIGIBLE BRANCH -->
+  <div id="eligible" style="display:none;width:100%;max-width:580px;flex-direction:column;align-items:center">
+    <div class="connector"><div class="conn-label yes">ELIGIBLE</div><div class="conn-line"></div><div class="conn-arrow"></div></div>
+    <div class="step">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">📋</div>
+          <div class="card-title">Step 2 — Complete the Request Form</div>
+        </div>
+        <div class="card-body">
+          The <strong>employee</strong> fills out the <span class="gloss" onclick="openModal('form')">Donation &amp; Sponsorship Request Form</span> and submits it to the <span class="gloss" onclick="openModal('sdlbc')">Senior Director, Legal &amp; Business Compliance</span>.
+          <ul>
+            <li>Full legal name &amp; contact of recipient</li>
+            <li>Description of event / initiative</li>
+            <li>Purpose &amp; expected outcomes</li>
+            <li>Funding amount requested</li>
+            <li><span class="gloss" onclick="openModal('sponsorship')">Sponsorship</span> benefits (if applicable)</li>
+            <li>Budget, use of funds &amp; event dates</li>
+            <li>Proof of charitable / non-profit status (if applicable)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="connector"><div class="conn-line"></div><div class="conn-arrow"></div></div>
+    <div class="step">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🏛️</div>
+          <div class="card-title">Step 3 — Initial Review by Senior Director</div>
+        </div>
+        <div class="card-body">
+          The <span class="gloss" onclick="openModal('sdlbc')">Senior Director, Legal &amp; Business Compliance</span> reviews the submission against key considerations:
+          <ul>
+            <li>Alignment with Arjo's <span class="gloss" onclick="openModal('codeofconduct')">Code of Conduct</span> &amp; Anti-Corruption Directive</li>
+            <li>Receiver's relationship with Arjo</li>
+            <li>No active business negotiations or legal proceedings</li>
+            <li>Background check on the requesting organisation</li>
+            <li><span class="gloss" onclick="openModal('doi')">Disclosure of Interest</span> — any conflicts of interest?</li>
+            <li>Alignment with ESG goals</li>
+            <li>CRA charity status verified (if applicable)</li>
+          </ul>
+          A <strong>recommendation</strong> is then submitted to the <span class="gloss" onclick="openModal('bcc')">Business Compliance Committee</span>.
+        </div>
+      </div>
+    </div>
+    <div class="connector"><div class="conn-line"></div><div class="conn-arrow"></div></div>
+    <div class="step">
+      <div class="card decision">
+        <div class="card-header">
+          <div class="card-icon">⚖️</div>
+          <div class="card-title">Step 4 — Business Compliance Committee Decision</div>
+        </div>
+        <div class="card-body">
+          The <span class="gloss" onclick="openModal('bcc')">Business Compliance Committee</span> reviews the recommendation and votes to <strong>Approve</strong> or <strong>Deny</strong>.
+          <div class="btn-row">
+            <button class="btn btn-yes" onclick="showSection('approved')">✓ Approved</button>
+            <button class="btn btn-no"  onclick="showSection('denied')">✗ Denied</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- APPROVED -->
+    <div id="approved" style="display:none;width:100%;flex-direction:column;align-items:center">
+      <div class="connector"><div class="conn-label yes">APPROVED</div><div class="conn-line"></div><div class="conn-arrow"></div></div>
+      <div class="step">
+        <div class="card eligible">
+          <div class="card-header">
+            <div class="card-icon">✅</div>
+            <div class="card-title">Step 5 — Approval &amp; Documentation</div>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li>Written approval sent to requesting party</li>
+              <li>Contract &amp; proof of payment obtained</li>
+              <li>VP Finance informed to review and approve receipts</li>
+              <li>Official receipt / <span class="gloss" onclick="openModal('inkind')">In-Kind</span> records retained</li>
+              <li>All documentation stored by Senior Director</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="connector"><div class="conn-line"></div><div class="conn-arrow"></div></div>
+      <div class="step">
+        <div class="pill end-green">🎉 Donation / Sponsorship Proceeds</div>
+      </div>
+    </div>
+
+    <!-- DENIED -->
+    <div id="denied" style="display:none;width:100%;flex-direction:column;align-items:center">
+      <div class="connector"><div class="conn-label no">DENIED</div><div class="conn-line"></div><div class="conn-arrow"></div></div>
+      <div class="step">
+        <div class="card restrict">
+          <div class="card-header">
+            <div class="card-icon">🚫</div>
+            <div class="card-title">Step 5 — Denial &amp; Written Response</div>
+          </div>
+          <div class="card-body">
+            The <span class="gloss" onclick="openModal('sdlbc')">Senior Director, Legal &amp; Business Compliance</span> sends a written response to the requestor explaining why the request was denied. Significant issues escalated to <strong>VP Business Compliance</strong>.
+          </div>
+        </div>
+      </div>
+      <div class="connector"><div class="conn-line"></div><div class="conn-arrow"></div></div>
+      <div class="step"><div class="pill end-red">❌ Request Denied</div></div>
+    </div>
+  </div>
+
+  <!-- RESTRICTED BRANCH -->
+  <div id="restricted" style="display:none;width:100%;max-width:580px;flex-direction:column;align-items:center">
+    <div class="connector"><div class="conn-label no">NOT ELIGIBLE</div><div class="conn-line"></div><div class="conn-arrow"></div></div>
+    <div class="step">
+      <div class="card restrict">
+        <div class="card-header">
+          <div class="card-icon">🚫</div>
+          <div class="card-title">Restricted — Request Cannot Proceed</div>
+        </div>
+        <div class="card-body">
+          Arjo cannot support requests that involve any of the following restrictions:
+          <ul>
+            <li>Direct payments to individuals (may be seen as inducement)</li>
+            <li>Active business negotiations / legal proceedings / <span class="gloss" onclick="openModal('procurement')">procurement processes</span></li>
+            <li><span class="gloss" onclick="openModal('political')">Political organisations</span> or campaigns</li>
+            <li>Fraternal, social, or <span class="gloss" onclick="openModal('laborunions')">labour groups / unions</span></li>
+            <li>Organisations that discriminate based on protected characteristics</li>
+            <li>Individual employees (except bereavement donations)</li>
+            <li>Private clinics or individuals (for endowments / scholarships)</li>
+            <li><span class="gloss" onclick="openModal('go')">Government Officials</span> / <span class="gloss" onclick="openModal('hcp')">HCPs</span> — only minimal-value promotional items</li>
+            <li>Illegal or controlled substances</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="connector"><div class="conn-line"></div><div class="conn-arrow"></div></div>
+    <div class="step"><div class="pill end-red">❌ Request Cannot Be Submitted</div></div>
+  </div>
+
+  <!-- RESET -->
+  <div style="margin-top:32px;text-align:center">
+    <button onclick="resetFlow()" style="background:var(--navy);color:var(--gold);border:none;padding:11px 28px;border-radius:8px;font-family:'Source Serif 4',serif;font-size:13px;font-weight:600;cursor:pointer;letter-spacing:0.5px;transition:all 0.2s;" onmouseover="this.style.background='var(--gold)';this.style.color='var(--navy)';" onmouseout="this.style.background='var(--navy)';this.style.color='var(--gold)';">↩ Start Over</button>
+  </div>
+</div>
+
+<footer>⚠ This flowchart is for internal guidance only (Arjo Canada Inc.). It does not constitute legal advice. For questions, contact the Senior Director, Legal &amp; Business Compliance.</footer>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="modal-title" id="mTitle"></span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="mBody"></div>
+    <div class="modal-footer" id="mFooter"></div>
+  </div>
+</div>
+
+<script>
+const GLOSSARY = {
+  charity: {
+    title: "Charitable / Non-Profit Organization",
+    body: `<p>A <strong>Charitable Organization</strong> is recognized as a registered charity by the <strong>Canada Revenue Agency (CRA)</strong>, holds a CRA registration number, is exempt from paying tax on revenue, and is operated exclusively for charitable purposes — e.g. relief of poverty, advancement of education, or community benefit.</p>
+           <p>Arjo must verify CRA registration before approving any donation to such an organization.</p>`,
+    footer: "Arjo Guidance §3.2 | CRA Charities Registry"
+  },
+  hospitality: {
+    title: "Hospitality",
+    body: `<p><strong>Hospitality</strong> includes meals, refreshments, and modest entertainment provided in connection with a legitimate business or educational event.</p>
+           <p>Key rules at Arjo:</p>
+           <p>— Meals are allowed only for education, training, sales, or marketing purposes.<br>— No luxury restaurants.<br>— Alcohol: wine/beer in moderation only; spirits are strictly banned.<br>— Leisure activities must be secondary to the main event and require prior Compliance Committee approval.</p>`,
+    footer: "Arjo Guidance §3.5 & §3.6"
+  },
+  form: {
+    title: "Donation & Sponsorship Request Form",
+    body: `<p>The official Arjo Canada form used to submit all donation and sponsorship requests. It captures:</p>
+           <p>— Full legal name and contact details of recipient<br>— Description of the initiative or event<br>— Purpose and expected outcomes<br>— Funding amount requested<br>— Sponsorship benefits (if applicable)<br>— Budget and use of funds<br>— Event dates and timelines<br>— Proof of charitable / non-profit status (if applicable)</p>
+           <p>The form is located on <strong>Arjo's intranet</strong>, Business Compliance pages.</p>`,
+    footer: "Arjo Guidance §2.3 | Appendix 2"
+  },
+  sponsorship: {
+    title: "Sponsorship",
+    body: `<p>A <strong>Sponsorship</strong> is a financial or in-kind contribution provided <em>in exchange for defined benefits</em> such as brand visibility, speaking opportunities, event participation, or promotional recognition.</p>
+           <p>This distinguishes it from a <strong>Donation</strong>, which is a voluntary contribution made <em>without expectation</em> of commercial return or direct business benefit.</p>`,
+    footer: "Arjo Guidance §1.3 — Definitions"
+  },
+  sdlbc: {
+    title: "Senior Director, Legal & Business Compliance",
+    body: `<p>The <strong>Senior Director, Legal &amp; Business Compliance</strong> is the primary point of contact for all donation and sponsorship matters at Arjo Canada. Responsibilities include:</p>
+           <p>— Conducting the initial review of all requests<br>— Making a recommendation to the Business Compliance Committee<br>— Documenting all requests and outcomes<br>— Sending written responses when requests are denied<br>— Escalating significant issues to the VP Business Compliance</p>
+           <p>Current holder: <strong>Indra Govind</strong></p>`,
+    footer: "Arjo Guidance §2.5"
+  },
+  bcc: {
+    title: "Business Compliance Committee",
+    body: `<p>The <strong>Business Compliance Committee</strong> is the decision-making body that reviews recommendations from the Senior Director and makes the final <strong>approve or deny</strong> determination on all donation and sponsorship requests.</p>
+           <p>The Committee ensures all decisions align with Arjo's ethical standards, Anti-Corruption Directive, and applicable Canadian laws.</p>`,
+    footer: "Arjo Guidance §2.2"
+  },
+  doi: {
+    title: "Disclosure of Interest",
+    body: `<p>A <strong>Disclosure of Interest</strong> is a declaration of any relationship, financial interest, or affiliation that may create an actual, potential, or perceived conflict of interest related to a sponsorship or donation request.</p>
+           <p>There are two types:</p>
+           <p><strong>① Personal Interest:</strong> Any personal relationship or personal benefit that could influence the request or decision-making process.</p>
+           <p><strong>② Professional Interest:</strong> Any work, business, financial, or professional relationship that could influence the request or decision-making process.</p>`,
+    footer: "Arjo Guidance §1.3 — Definitions"
+  },
+  codeofconduct: {
+    title: "Arjo Code of Conduct",
+    body: `<p>Arjo's <strong>Code of Conduct</strong> sets out the ethical principles and standards of behaviour expected of all Arjo employees. It underpins all business activities including donations and sponsorships.</p>
+           <p>All requests are assessed for compatibility with the Code of Conduct, Arjo's Guiding Principles, and the <strong>Anti-Corruption Directive</strong>, which prohibits improper payments, bribes, or inducements.</p>`,
+    footer: "Arjo Guidance §2.4"
+  },
+  inkind: {
+    title: "In-Kind Donation",
+    body: `<p>An <strong>In-Kind Donation</strong> is non-cash support provided to an organization, which may include:</p>
+           <p>— Equipment or medical technology<br>— Services or staff time<br>— Venue or event space access<br>— Educational or marketing materials</p>
+           <p>In-kind contributions must still go through the standard approval process and be properly documented.</p>`,
+    footer: "Arjo Guidance §1.3 — Definitions"
+  },
+  procurement: {
+    title: "Procurement Process",
+    body: `<p>A <strong>Procurement Process</strong> refers to the formal process by which an organization acquires goods or services — including public tenders and purchasing decisions.</p>
+           <p>Arjo restricts donations and sponsorships during active procurement processes to avoid the appearance of improper influence or a conflict of interest. This aligns with Canada's <strong>Competition Act</strong> requirements for transparency.</p>`,
+    footer: "Arjo Guidance §4.1"
+  },
+  political: {
+    title: "Political Organizations",
+    body: `<p>Arjo <strong>strictly prohibits</strong> any direct or indirect financial support — including donations or sponsorships — to:</p>
+           <p>— Political parties or political campaigns<br>— Political candidates or elected officials<br>— Any organizations whose primary purpose is political advocacy</p>
+           <p>This restriction applies globally and is required by Arjo's Anti-Corruption Directive and Canadian law.</p>`,
+    footer: "Arjo Guidance §4.1"
+  },
+  laborunions: {
+    title: "Labour Groups / Unions",
+    body: `<p>Arjo does not provide donations or sponsorships to <strong>labour unions, membership organizations, or service clubs</strong>, as these are outside the scope of Arjo's eligible charitable and community activities.</p>`,
+    footer: "Arjo Guidance §4.1"
+  },
+  go: {
+    title: "Government Official (GO)",
+    body: `<p>A <strong>Government Official</strong> includes any official or employee of a government agency or other governmental unit, political party official or candidate, or public international organization.</p>
+           <p>It also includes officers and employees of <strong>government-owned companies</strong>.</p>
+           <p>Arjo may only provide Government Officials with <strong>promotional items of minimal value</strong>. No meals, travel, or gifts beyond this are permitted.</p>`,
+    footer: "Arjo Guidance §3.6 | MedTech Canada Code of Conduct Glossary"
+  },
+  hcp: {
+    title: "Healthcare Professional (HCP)",
+    body: `<p>A <strong>Healthcare Professional (HCP)</strong> includes individuals and entities that purchase, lease, recommend, use, arrange for the purchase or lease of, or prescribe Arjo's medical technology products in Canada.</p>
+           <p>This is a <em>broad definition</em> — it includes both clinical and non-clinical people with material influence over purchasing decisions.</p>
+           <p>HCPs may only receive <strong>promotional items of minimal value</strong> that are relevant to their medical practice. Meals are only allowed in educational contexts.</p>`,
+    footer: "Arjo Guidance §3.6 | MedTech Canada Code of Conduct Glossary"
+  }
+};
+
+function openModal(key) {
+  const d = GLOSSARY[key];
+  if (!d) return;
+  document.getElementById('mTitle').textContent = d.title;
+  document.getElementById('mBody').innerHTML = d.body;
+  document.getElementById('mFooter').textContent = d.footer;
+  document.getElementById('overlay').classList.add('active');
+}
+function closeModal() {
+  document.getElementById('overlay').classList.remove('active');
+}
+document.getElementById('overlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+function showSection(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    el.style.display = 'flex';
+    setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  }
+}
+
+function resetFlow() {
+  ['eligible','approved','denied','restricted'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
